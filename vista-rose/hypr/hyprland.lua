@@ -492,10 +492,10 @@ hl.config({
 	    col = {
 		    text = "rgb(ea9a97)",
 	    },
-	    bar_text_size = 15,
+	    bar_text_size = 14,
 	    bar_text_font = "GoogleSans",
 	    bar_text_weight = "bold",
-	    bar_text_align = "left",
+	    bar_text_align = "center",
 	    bar_part_of_window = true,
 	    bar_precedence_over_border = true,
 	    bar_padding = 8,
