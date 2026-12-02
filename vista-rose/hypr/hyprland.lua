@@ -487,12 +487,18 @@ end, { description = "Toggle persistent all-float mode on workspace" })
 hl.config({
     plugin = {
         hyprbars = {
-            bar_height = 30,
+            bar_height = 32,
 	    bar_color = "rgb(232136)",
-	    bar_text_size = 14,
+	    col = {
+		    text = "rgb(ea9a97)",
+	    },
+	    bar_text_size = 15,
+	    bar_text_font = "GoogleSans",
+	    bar_text_weight = "bold",
+	    bar_text_align = "left",
 	    bar_part_of_window = true,
 	    bar_precedence_over_border = true,
-	    bar_padding = 13,
+	    bar_padding = 8,
 	    bar_button_padding = 8,
 	    icon_on_hover = true,
         },
