@@ -1,4 +1,5 @@
 # ~/.config/alacritty/alacritty.toml
+
 [general]
 import = ["rose-pine-moon.toml"]
 
@@ -11,7 +12,9 @@ dynamic_title = false
 
 [font]
 size = 12.0
-normal.family = "GoogleSansCode Nerd Font"
+
+[font.normal]
+family = "GoogleSansCode Nerd Font"
 
 [cursor]
 style.shape = "Beam"

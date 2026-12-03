@@ -74,7 +74,7 @@ hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
 hl.config ({
 	cursor = {
-		no_hardware_cursors = true
+		no_hardware_cursors = false
 	}
 })
 
@@ -91,7 +91,7 @@ hl.window_rule({
 
 hl.window_rule({
 	match = { class = "Alacritty" },
-	size = "1020 620"
+	size = "1020 640"
 })
 
 hl.window_rule({
@@ -174,7 +174,7 @@ hl.config({
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
-        active_opacity   = 0.99,
+        active_opacity   = 1,
         inactive_opacity = 0.88,
 
         shadow = {
