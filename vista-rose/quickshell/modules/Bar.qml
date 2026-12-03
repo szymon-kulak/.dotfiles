@@ -63,7 +63,12 @@ Scope {
 
                 Workspaces {
                     Layout.alignment: Qt.AlignBottom
-                    Layout.bottomMargin: (40 - height) /2
+                    Layout.bottomMargin: (barGround.height - height) / 2
+                }
+
+                OpenWindows {
+                    Layout.alignment: Qt.AlignBottom
+                    Layout.bottomMargin: (barGround.height - height) / 2
                 }
 
                 Item {

@@ -3,11 +3,15 @@ import QtQuick.Controls
 
 Button {
     id: startbtn
+    checkable: true
 
     property alias iconColor: startbtn.icon.color
     property alias gradientTop: stopTop.color
     property alias gradientBottom: stopBottom.color
     property alias startHovered: startbtn
+    property bool menuOpen: false
+
+    onClicked: menuOpen = !menuOpen
 
     hoverEnabled: true
     height: 56
@@ -21,7 +25,9 @@ Button {
                 GradientStop {
                     id: stopTop
                     position: 0.0
-                    color: startbtn.hovered ? ThemeColours.pine : ThemeColours.rose
+                    color: startbtn.checked ? ThemeColours.highlightLow
+                        : startbtn.hovered ? ThemeColours.pine
+                        : ThemeColours.rose
                     Behavior on color { ColorAnimation {
                         duration: 500
                         easing.type: Easing.InOutQuad
@@ -30,7 +36,11 @@ Button {
                 GradientStop {
                     id: stopBottom
                     position: 1.0
-                    color: startbtn.hovered ? ThemeColours.highlightLow : ThemeColours.highlightHigh
+
+                    color: startbtn.checked ? ThemeColours.highlightHigh
+                        : startbtn.hovered ? ThemeColours.highlightLow
+                        : ThemeColours.highlightHigh
+
                     Behavior on color {
                         ColorAnimation {
                             duration: 250
@@ -47,7 +57,10 @@ Button {
         source: "arch.svg"
         width: 32
         height: 32
-        color: startbtn.hovered ? ThemeColours.rose : ThemeColours.pine
+
+        color: startbtn.hovered || startbtn.checked ? ThemeColours.rose
+        : ThemeColours.pine
+
         Behavior on color {
             ColorAnimation {
                 duration: 750

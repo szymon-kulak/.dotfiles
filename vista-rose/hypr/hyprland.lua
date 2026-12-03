@@ -74,7 +74,7 @@ hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
 
 hl.config ({
 	cursor = {
-		no_hardware_cursors = false
+		no_warps = true
 	}
 })
 
@@ -175,7 +175,7 @@ hl.config({
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1,
-        inactive_opacity = 0.88,
+        inactive_opacity = 0.9,
 
         shadow = {
             enabled      = true,

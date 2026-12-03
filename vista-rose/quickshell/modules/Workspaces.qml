@@ -19,7 +19,7 @@ Row {
                 verticalCenter: parent.verticalCenter
             }
 
-            color: mouse.hovered ? ThemeColours.foam : modelData.active ? ThemeColours.pine : ThemeColours.rose
+            color: mouse.hovered ? ThemeColours.foam : modelData?.active ? ThemeColours.pine : ThemeColours.rose
             opacity: mouse.hovered ? 0.9 : 0.75
             Behavior on color {
                 ColorAnimation {
@@ -35,7 +35,7 @@ Row {
             }
 
             Text {
-                text: modelData.id
+                text: modelData?.id
                 anchors{
                     centerIn: parent
                 }
@@ -54,17 +54,17 @@ Row {
                 }
             }
 
-            TapHandler {
-                onTapped: {
-                    modelData.activate()
-                }
-            }
-
             Behavior on width {
                         NumberAnimation {
                             duration: 450
                             easing.type: Easing.InOutQuad
                         }
+            }
+
+            TapHandler {
+                onTapped: {
+                    modelData?.activate()
+                }
             }
 
             HoverHandler {
