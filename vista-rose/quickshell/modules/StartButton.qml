@@ -37,7 +37,7 @@ Button {
                     id: stopBottom
                     position: 1.0
 
-                    color: startbtn.checked ? ThemeColours.highlightHigh
+                    color: startbtn.checked ? ThemeColours.highlightLow
                         : startbtn.hovered ? ThemeColours.highlightLow
                         : ThemeColours.highlightHigh
 
