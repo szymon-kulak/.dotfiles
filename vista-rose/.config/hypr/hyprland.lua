@@ -71,6 +71,8 @@ hl.env("XCURSOR_THEME", "Simp1e-Rose-Pine-Moon")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "Simp1e-Rose-Pine-Moon")
 hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
+hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
+hl.env("GTK_ICON_THEME", "rose-pine-moon-icons")
 
 hl.config ({
 	cursor = {

@@ -1,6 +1,8 @@
 import Quickshell
 import Quickshell.Hyprland
+import Quickshell.Widgets
 import QtQuick
+import QtQuick.Layouts
 
 ListView {
     model: Hyprland.focusedWorkspace?.toplevels
@@ -16,6 +18,10 @@ ListView {
 
     add: Transition {
         ParallelAnimation {
+            PropertyAction {
+                property: "width"
+                value: 32
+            }
             NumberAnimation {
                 property: "height"
                 from: 0
@@ -32,14 +38,10 @@ ListView {
             }
 
             SequentialAnimation {
-                PropertyAction {
-                    property: "width"
-                    value: 3
-                }
                 PauseAnimation {duration: 200}
                 NumberAnimation {
                     property: "width"
-                    from: 3
+                    from: 32
                     to: 240
                     duration: 400
                     easing.type: Easing.InOutQuad
@@ -80,7 +82,7 @@ ListView {
 
         color:
         mouse.hovered ? ThemeColours.muted
-        : ThemeColours.surface
+        : ThemeColours.base
 
         Behavior on color {
             ColorAnimation {
@@ -90,7 +92,7 @@ ListView {
         }
 
         opacity:
-        modelData?.activated ? 0.9
+        modelData?.activated ? 1
         : mouse.hovered ? 0.8
         : 0.6
 
@@ -101,22 +103,38 @@ ListView {
             }
         }
 
-        Text {
-            padding: 8
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.verticalCenter: parent.verticalCenter
-            horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 10
+            anchors.rightMargin: 10
+            spacing: 6
 
-            text: modelData?.title
+            IconImage {
+                implicitSize: 16
+                anchors.verticalCenter: parent.verticalCenter
 
-            color: ThemeColours.text
+                readonly property string appId:
+                modelData?.wayland?.appId ?? modelData?.wayland?.lastIpcObject?.class ?? ""
+                readonly property var desktopEntry:
+                appId !== "" ? DesktopEntries.heuristicLookup(appId) : null
 
-            font {
-                family: ThemeFonts.sans
-                weight: Font.DemiBold
-                pointSize: 12.0
+                source: Quickshell.iconPath(desktopEntry?.icon ?? appId, "application-x-executable")
+            }
+
+            Text {
+                Layout.fillWidth: true
+                Layout.alignment: Qt.AlignVCenter
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+
+                text: modelData?.title
+                color: ThemeColours.text
+
+                font {
+                    family: ThemeFonts.sans
+                    weight: Font.DemiBold
+                    pointSize: 12.0
+                }
             }
         }
 
