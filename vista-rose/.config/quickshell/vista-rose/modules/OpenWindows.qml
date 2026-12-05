@@ -2,36 +2,73 @@ import Quickshell
 import Quickshell.Hyprland
 import QtQuick
 
-Row {
+ListView {
+    model: Hyprland.focusedWorkspace?.toplevels
+
+    orientation: ListView.Horizontal
+    implicitWidth: contentWidth
+    implicitHeight: 34
     spacing: 4
 
-    Repeater {
-        model: Hyprland.focusedWorkspace?.toplevels
+    interactive: true
+    clip: true
+    boundsBehavior: Flickable.StopAtBounds
 
-        delegate: Rectangle {
-            width: 240
-            height: 34
-            radius: 4
-
-            border {
-                width: 1
-                pixelAligned: true
-
-                color:
-                    mouse.hovered || modelData?.activated ? ThemeColours.rose
-                    : ThemeColours.subtle
-
-                Behavior on color {
-                    ColorAnimation {
-                        duration: 250
-                        easing.type: Easing.InOutQuad
-                    }
-                }
+    add: Transition {
+        ParallelAnimation {
+            NumberAnimation {
+                property: "height"
+                from: 0
+                to: 34
+                duration: 200
+                easing.type: Easing.InOutQuad
+            }
+            NumberAnimation {
+                property: "y"
+                from: 17
+                to: 0
+                duration: 200
+                easing.type: Easing.InOutQuad
             }
 
+            SequentialAnimation {
+                PropertyAction {
+                    property: "width"
+                    value: 3
+                }
+                PauseAnimation {duration: 200}
+                NumberAnimation {
+                    property: "width"
+                    from: 3
+                    to: 240
+                    duration: 400
+                    easing.type: Easing.InOutQuad
+                }
+            }
+        }
+    }
+
+    displaced: Transition {
+        NumberAnimation {
+            properties: "x,y";
+            duration: 250
+            easing.type: Easing.InOutQuad
+        }
+    }
+
+    delegate: Rectangle {
+        id: taskPill
+        width: 240
+        height: 34
+        radius: 4
+
+        border {
+            width: 1
+            pixelAligned: true
+
             color:
-                mouse.hovered ? ThemeColours.muted
-                : ThemeColours.surface
+            mouse.hovered || modelData?.activated ? ThemeColours.rose
+            : ThemeColours.subtle
 
             Behavior on color {
                 ColorAnimation {
@@ -39,49 +76,60 @@ Row {
                     easing.type: Easing.InOutQuad
                 }
             }
+        }
 
-            opacity:
-                modelData?.activated ? 0.9
-                : mouse.hovered ? 0.8
-                : 0.6
+        color:
+        mouse.hovered ? ThemeColours.muted
+        : ThemeColours.surface
 
-            Behavior on opacity {
-                NumberAnimation {
-                    duration: 250
-                    easing.type: Easing.InOutQuad
-                }
+        Behavior on color {
+            ColorAnimation {
+                duration: 250
+                easing.type: Easing.InOutQuad
             }
+        }
 
-            Text {
-                padding: 8
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
+        opacity:
+        modelData?.activated ? 0.9
+        : mouse.hovered ? 0.8
+        : 0.6
 
-                text: modelData?.title
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 250
+                easing.type: Easing.InOutQuad
+            }
+        }
 
-                color: ThemeColours.text
+        Text {
+            padding: 8
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.verticalCenter: parent.verticalCenter
+            horizontalAlignment: Text.AlignHCenter
+            elide: Text.ElideRight
 
-                font {
-                    family: ThemeFonts.sans
-                    weight: Font.DemiBold
-                    pointSize: 12.0
-                }
-           }
+            text: modelData?.title
 
-           HoverHandler {
-               id: mouse
-               acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-               cursorShape: Qt.PointingHandCursor
-           }
+            color: ThemeColours.text
 
-           TapHandler {
-               onTapped: {
-                   modelData?.wayland?.activate()
-               }
-           }
+            font {
+                family: ThemeFonts.sans
+                weight: Font.DemiBold
+                pointSize: 12.0
+            }
+        }
+
+        HoverHandler {
+            id: mouse
+            acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
+            cursorShape: Qt.PointingHandCursor
+        }
+
+        TapHandler {
+            onTapped: {
+                modelData?.wayland?.activate()
+            }
         }
 
     }

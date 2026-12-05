@@ -69,9 +69,6 @@ Scope {
                 OpenWindows {
                     Layout.alignment: Qt.AlignBottom
                     Layout.bottomMargin: (barGround.height - height) / 2
-                }
-
-                Item {
                     Layout.fillWidth: true
                 }
 
