@@ -70,7 +70,7 @@ hl.env("XCURSOR_SIZE", "24")
 hl.env("XCURSOR_THEME", "Simp1e-Rose-Pine-Moon")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_THEME", "Simp1e-Rose-Pine-Moon")
-hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1")
+-- hl.env("GDK_WAYLAND_DISABLE", "ext_background_effect_manager_v1") -- disables transparency in gtk4 apps
 hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("GTK_ICON_THEME", "rose-pine-moon-icons")
 
@@ -177,7 +177,7 @@ hl.config({
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1,
-        inactive_opacity = 0.9,
+        inactive_opacity = 1,
 
         shadow = {
             enabled      = true,
@@ -187,15 +187,15 @@ hl.config({
         },
 
         blur = {
-            enabled   = true,
-            size      = 16,
-            passes    = 3,
-            vibrancy  = 1.0,
-	    variant   = "aurora",
-	    aurora = {
+            enabled	= true,
+            size      	= 16,
+            passes 	= 3,
+            vibrancy  	= 0.0,
+	    variant   	= "aurora",
+	    aurora 	= {
 		    color1 = "0x29EA9A97",
 		    color2 = "0x7A3e8fb0",
-		    intensity = 0.35
+		    intensity = 0
 	    }
         },
     },
@@ -491,18 +491,19 @@ hl.config({
     plugin = {
         hyprbars = {
             bar_height = 32,
-	    bar_color = "rgb(232136)",
+	    bar_color = "rgba(35, 33, 54, 0.82)",
 	    col = {
 		    text = "rgb(ea9a97)",
 	    },
-	    bar_text_size = 14,
+	    bar_text_size = 15,
 	    bar_text_font = "GoogleSans",
-	    bar_text_weight = "bold",
+	    bar_text_weight = "900",
 	    bar_text_align = "center",
 	    bar_part_of_window = true,
 	    bar_precedence_over_border = true,
 	    bar_padding = 8,
 	    bar_button_padding = 8,
+	    bar_blur = true,
 	    icon_on_hover = true,
         },
     },
