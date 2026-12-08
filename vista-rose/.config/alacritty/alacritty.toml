@@ -6,7 +6,7 @@ import = ["rose-pine-moon.toml"]
 [window]
 padding = { x = 8, y = 8 }
 dynamic_padding = true
-opacity = 0.82
+opacity = 0.67
 blur = true
 title = "Alacritty"
 dynamic_title = false
