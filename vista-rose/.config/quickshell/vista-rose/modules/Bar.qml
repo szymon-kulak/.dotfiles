@@ -75,8 +75,7 @@ Scope {
                 ClockWidget {
                     Layout.alignment: Qt.AlignBottom
                     Layout.rightMargin: 16
-                    Layout.bottomMargin: (40 - height) / 2
-                    font.pointSize: 14
+                    Layout.bottomMargin: (barGround.height - height) / 2
                 }
             }
         }

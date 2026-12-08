@@ -114,6 +114,13 @@ hl.window_rule({
 	size = "1920 1080",
 })
 
+hl.layer_rule({
+    match = { namespace = "quickshell" },
+    blur = true,
+    blur_popups = true,
+    ignore_alpha = 0.05, -- prevents blurring transparent margins and rounded corner cutoffs
+})
+
 -----------------------
 ----- PERMISSIONS -----
 -----------------------
@@ -196,7 +203,9 @@ hl.config({
 		    color1 = "0x29EA9A97",
 		    color2 = "0x7A3e8fb0",
 		    intensity = 0
-	    }
+	    },
+	    ignore_opacity = true,
+	    new_optimizations = true
         },
     },
 
