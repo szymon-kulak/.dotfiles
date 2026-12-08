@@ -195,8 +195,8 @@ hl.config({
 
         blur = {
             enabled	= true,
-            size      	= 16,
-            passes 	= 3,
+            size      	= 2,
+            passes 	= 5,
             vibrancy  	= 0.0,
 	    variant   	= "aurora",
 	    aurora 	= {

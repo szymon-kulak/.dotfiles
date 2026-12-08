@@ -26,7 +26,7 @@ Scope {
             Rectangle {
                 id: barGround
 
-                height: 40
+                height: 42
 
                 anchors {
                     left: parent.left
@@ -34,11 +34,21 @@ Scope {
                     bottom: parent.bottom
                 }
 
+                Rectangle {
+                    height: 2
+                    color: Qt.alpha(ThemeColours.surface, 0.40)
+                    anchors {
+                        top: parent.top
+                        left: parent.left
+                        right: parent.right
+                    }
+                }
+
                 gradient: Gradient {
                     orientation: Gradient.Vertical
                     stops: [
-                        GradientStop { position: 0.0; color: ThemeColours.highlightMed },
-                        GradientStop { position: 1.0; color: ThemeColours.base }
+                        GradientStop { position: 0.0; color: Qt.alpha(ThemeColours.highlightMed, 0.88) },
+                        GradientStop { position: 1.0; color: Qt.alpha(ThemeColours.base, 0.88) }
                     ]
                 }
             }

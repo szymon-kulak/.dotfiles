@@ -50,7 +50,7 @@ Button {
                 }
             ]
         }
-        radius: 100
+        radius: parent.width / 2
     }
 
     icon {
