@@ -31,6 +31,7 @@ local browser	  = "firefox --new-window"
 local fileManager = "nautilus --new-window"
 local editor      = "zeditor"
 local screenshot  = "hyprshot -m region"
+local todo	  = "errands"
 
 
 ----------------
@@ -86,30 +87,45 @@ hl.config ({
 -------------------------
 
 hl.window_rule({
-	match = { class = "^(.*)$" },
+	match = { 
+		class = "^(.*)$",
+		title = "^.+$",
+		modal = false,
+	},
 	float = true,
-	size = "960 540"
+	size = "1280 720"
 })
 
 hl.window_rule({
 	match = { class = "Alacritty" },
-	size = "1020 640"
+	size = "1024 640"
 })
 
 hl.window_rule({
-	match = { class = "firefox" },
+	match = { 
+		class = "firefox", 
+		title = "^(.*Mozilla Firefox)$",
+	},
 	float = true,
 	size = "1680 1000"
 })
 
 hl.window_rule({
-	match = { class = "md.obsidian.Obsidian", class = "dev.zed.Zed" },
+	match = { 
+		class = "md.obsidian.Obsidian|dev.zed.Zed", 
+		title = "^.+$",
+		modal = false,
+	},
 	float = true,
 	size = "1920 1080"
 })
 
 hl.window_rule({
-	match = { class = "([Ss]team)" },
+	match = { 
+		class = "([Ss]team)",
+		title = "^.+$",
+		modal = false,
+	},
 	float = true,
 	size = "1920 1080",
 })
@@ -119,6 +135,17 @@ hl.layer_rule({
     blur = true,
     blur_popups = true,
     ignore_alpha = 0.05, -- prevents blurring transparent margins and rounded corner cutoffs
+})
+
+-- Fixes Spotify Dropdown
+hl.window_rule({
+	match = {
+		class = "^(.*)$",
+		title = "^$",
+		xwayland = true,
+	},
+	no_blur = true,
+	no_shadow = true,
 })
 
 -----------------------
@@ -342,6 +369,7 @@ hl.bind(mainMod .. " + W", hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(editor))
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd(todo))
 
 --Screenshot
 hl.bind(mainMod .. " + SHIFT + s", hl.dsp.exec_cmd(screenshot))
