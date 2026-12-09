@@ -500,7 +500,7 @@ hl.config({
     plugin = {
         hyprbars = {
             bar_height = 32,
-	    bar_color = "rgba(35, 33, 54, 0.67)",
+	    bar_color = "rgba(35, 33, 54, 0.72)",
 	    col = {
 		    text = "rgb(ea9a97)",
 	    },

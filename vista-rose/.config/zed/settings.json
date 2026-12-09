@@ -53,8 +53,8 @@
   },
   "experimental.theme_overrides": {
     "background.appearance": "transparent",
-    "background": "#232136ab",
-    "editor.background": "#232136cc",
+    "background": "#232136b8",
+    "editor.background": "#232136c0",
     "editor.gutter.background": "#232136de",
     "tab_bar.background": "#00000000",
     "tab.inactive_background": "#00000000",
