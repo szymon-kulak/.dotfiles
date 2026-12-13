@@ -1,9 +1,12 @@
+require("config.options")
+
 vim.pack.add({
 	{
 		src = "https://github.com/rose-pine/neovim",
 		name = "rose-pine",
 	},
 })
+
 require("rose-pine").setup({
 	variant = "moon",
 	extend_background_behind_borders = true,
