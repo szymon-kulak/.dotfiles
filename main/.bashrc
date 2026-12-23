@@ -10,6 +10,7 @@ PS1='[\u@\h \W]\$ '
 
 # Environment Variables
 VISUAL="/usr/bin/nvim"
+EDITOR="/usr/bin/nvim"
 
 # Niceties
 alias ls='ls --color=auto'
