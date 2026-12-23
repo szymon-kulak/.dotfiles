@@ -3,7 +3,7 @@
 #####
 
 # Prompt
-PS1='\[\e[36m\]\u\[\e[00m\]@\[\e[36m\]\h \[\e[01;32m\][\[\e[00m\]\W\[\e[01;32m\]] \[\e[00m\]-> '
+PS1='\[\e[36m\]\u\[\e[0m\]@\[\e[36m\]\h \[\e[1;32m\][\[\e[0m\]\W\[\e[1;32m\]] \[\e[0m\]-> '
 
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
