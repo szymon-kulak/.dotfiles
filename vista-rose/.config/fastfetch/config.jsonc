@@ -11,7 +11,8 @@
   "display": {
 	  "key": {
 		  "type": "both-2"
-	  }
+	  },
+      "disableLinewrap": true
   },
   "modules": [
     "break",
@@ -97,6 +98,10 @@
 	    "type": "display",
 	    "key": "Display",
 	    "format": "{inch}\", {width}x{height} @ {refresh-rate} Hz"
+    },
+    {
+        "type": "battery",
+        "Key": "Barrery"
     },
     "break"
   ]

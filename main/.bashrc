@@ -1,0 +1,32 @@
+#
+# ~/.bashrc
+#
+
+# Prompt
+PS1='[\u@\h \W]\$ '
+
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# Environment Variables
+VISUAL="/usr/bin/nvim"
+
+# Niceties
+alias ls='ls --color=auto'
+alias grep='grep --color=auto'
+
+# Quick Configs
+alias bashconf="$VISUAL ~/.bashrc"
+alias fetchconf="$VISUAL ~/.config/fastfetch/config.jsonc"
+alias swayconf="$VISUAL ~/.config/sway/config"
+alias hyprconf="$VISUAL ~/.config/hypr/hyprland.lua"
+alias termconf="$VISUAL ~/.config/alacritty/alacritty.toml"
+alias vimconf="$VISUAL ~/.config/nvim/init.lua"
+
+# Arch Specific
+alias update="paru -Syu"
+alias yoink="sudo pacman -S"
+alias yeet="sudo pacman -Rns"
+
+# Once a larper, always a larper
+sleep 0.1 && fastfetch

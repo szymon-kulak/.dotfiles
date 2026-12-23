@@ -1,6 +1,7 @@
 # ~/.config/alacritty/alacritty.toml
 
 [general]
+# import = ["~/.config/alacritty/themes/noctalia.toml"] # - If using Noctalia
 # import = ["rose-pine-moon.toml"] # - Theme Import goes here
 
 [window]
@@ -10,6 +11,10 @@ opacity = 0.98
 blur = true
 title = "Alacritty"
 dynamic_title = false
+
+[window.dimensions]
+columns = 110
+lines = 26
 
 [font]
 size = 12.0
