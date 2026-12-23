@@ -57,3 +57,4 @@ groups = {
 })
 
 vim.cmd("colorscheme rose-pine-moon")
+vim.opt.clipboard = "unnamedplus"
