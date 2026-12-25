@@ -2,17 +2,25 @@
 #####   ~/.bashrc
 #####
 
-# Prompt
-PS1='\[\e[36m\]\u\[\e[0m\]@\[\e[36m\]\h \[\e[1;32m\][\[\e[0m\]\W\[\e[1;32m\]] \[\e[0m\]-> '
-
 # If not running interactively, don't do anything
 [[ $- != *i* ]] && return
 
+# Prompt
+PS1='\[\e[36m\]\u\[\e[0m\]@\[\e[36m\]\h \[\e[1;32m\][\[\e[0m\]\W\[\e[1;32m\]] \[\e[0m\]-> '
+
+# History Control
+export HISTSIZE=10000
+export HISTFILESIZE=10000
+export HISTCONTROL=ignoredups
+
 # Environment Variables
-VISUAL="/usr/bin/nvim"
-EDITOR="/usr/bin/nvim"
+export VISUAL="/usr/bin/nvim"
+export EDITOR="/usr/bin/nvim"
 
 # Niceties
+alias ..='cd ..'
+alias ...='cd ../..'
+alias shutdown='poweroff'
 alias ls='ls --color=auto'
 alias grep='grep --color=auto'
 

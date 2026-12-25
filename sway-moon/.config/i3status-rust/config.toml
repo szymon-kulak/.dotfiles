@@ -1,0 +1,105 @@
+[theme]
+theme = "native"
+
+[theme.overrides]
+separator = " "
+
+[icons]
+icons = "material-nf"
+
+
+[[block]]
+block = "music"
+format = " $icon { $title.str(max_w:36) |}"
+
+[[block.click]]
+button = "left"
+action = "prev"
+
+[[block.click]]
+button = "middle"
+widget = "."
+action = "play_pause"
+
+[[block.click]]
+button = "right"
+widget = "."
+action = "next"
+
+
+[[block]]
+block = "custom"
+shell = "bash"
+interval = 2
+command = "/home/szymon/.config/i3status-rust/scripts/weather.sh"
+
+
+[[block]]
+block = "backlight"
+missing_format = ""
+
+[[block.click]]
+button = "left"
+action = "brightness_down"
+
+[[block.click]]
+button = "middle"
+widget = "."
+action = "cycle"
+
+[[block.click]]
+button = "right"
+widget = "."
+action = "brightness_up"
+
+
+[[block]]
+block = "sound"
+max_vol = 125
+
+[[block.click]]
+button = "left"
+action = "volume_down"
+
+[[block.click]]
+button = "middle"
+widget = "."
+action = "toggle_mute"
+
+[[block.click]]
+button = "right"
+widget = "."
+action = "volume_up"
+
+
+[[block]]
+block = "custom"
+#json = true
+shell = "bash"
+interval = 2
+command = "/home/szymon/.config/i3status-rust/scripts/cpu-power.sh"
+
+
+[[block]]
+block = "battery"
+format = " $icon $percentage "
+full_format = " $icon $percentage " 
+not_charging_format = " $icon $percentage "
+
+
+[[block]]
+block = "time"
+interval = 30
+
+[[block.format]]
+full = " $icon $timestamp.datetime(f:'%R', l:fr_BE) "
+short = " $icon $timestamp.datetime(f:%R) "
+
+[[block.click]]
+button = "left"
+action = "prev_format"
+
+[[block.click]]
+button = "right"
+widget = "next_format"
+action = "next_format"

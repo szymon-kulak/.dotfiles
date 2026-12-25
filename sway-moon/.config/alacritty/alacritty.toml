@@ -1,0 +1,22 @@
+# ~/.config/alacritty/alacritty.toml
+
+[general]
+import = ["rose-pine-moon.toml"]
+
+[window]
+padding = { x = 8, y = 8 }
+dynamic_padding = true
+opacity = 1
+blur = true
+title = "Alacritty"
+dynamic_title = false
+
+[font]
+size = 12.0
+
+[font.normal]
+family = "GoogleSansCode Nerd Font"
+
+[cursor]
+style.shape = "Beam"
+vi_mode_style.shape = "Block"
