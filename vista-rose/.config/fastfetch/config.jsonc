@@ -25,7 +25,7 @@
     },
     {
 	    "type": "kernel",
-	    "format": "{sysname} {release:5}"
+	    "format": "{sysname} {release}"
     },
     {
 	    "type": "command",
@@ -101,7 +101,7 @@
     },
     {
         "type": "battery",
-        "Key": "Barrery"
+        "key": "Battery"
     },
     "break"
   ]
