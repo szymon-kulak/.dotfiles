@@ -33,6 +33,9 @@ alias hyprconf="$VISUAL ~/.config/hypr/hyprland.lua"
 alias termconf="$VISUAL ~/.config/alacritty/alacritty.toml"
 alias vimconf="$VISUAL ~/.config/nvim/init.lua"
 
+# Quick Traversal
+alias dots="cd ~/.dotfiles"
+
 # Custom Commands
 mkcd() {
     mkdir -p -- "$1" && cd -P -- "$1"
